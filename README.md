@@ -16,7 +16,8 @@ The target was located on the local NAT network. Active scanning was performed t
 
 The default Nmap scripts (`-sC`) successfully enumerated the web server and identified the Content Management System as **Drupal 7**.
 
-*(Drag and drop your Nmap screenshot here)*
+<img width="1083" height="783" alt="dc 1 nmap scan result" src="https://github.com/user-attachments/assets/243df9df-f20b-4a3c-9bf0-c044357d0faf" />
+
 
 ## Phase 2: Initial Foothold (Weaponization)
 Drupal 7 is famously vulnerable to a pre-authenticated remote code execution exploit known as "Drupalgeddon" (CVE-2014-3704). 
@@ -30,7 +31,8 @@ Using the Metasploit Framework, the exploit was armed and fired at the target.
 
 The exploit successfully bypassed authentication and provided a reverse shell. Running the `whoami` command confirmed access as the low-privileged `www-data` user.
 
-*(Drag and drop your www-data screenshot here)*
+<img width="498" height="149" alt="dc 1 python " src="https://github.com/user-attachments/assets/0b194656-d5ad-4679-888e-ec3eee3f0a12" />
+ 
 
 ## Phase 3: Privilege Escalation (SUID Misconfiguration)
 To gain administrative control, the file system was enumerated for binaries with misconfigured SUID permissions. 
