@@ -53,3 +53,9 @@ The `find` command was forced to execute a bash shell, preserving the SUID root 
 Executing `whoami` confirmed successful privilege escalation to `root`. Absolute control over the infrastructure was achieved.
 
 <img width="827" height="240" alt="dc 1 root outuput with new python command" src="https://github.com/user-attachments/assets/60566d55-88d7-4c9c-80d2-0a25d7129d6f" />
+
+## Mitigation Recommendations :
+
+Patch Management: Immediately update the Drupal CMS to the latest stable release to mitigate the CVE-2014-3704 remote code execution vulnerability.
+
+Principle of Least Privilege: Remove the SUID bit from the /usr/bin/find binary using the command chmod -s /usr/bin/find to prevent low-privileged service accounts from spawning administrative shells.
